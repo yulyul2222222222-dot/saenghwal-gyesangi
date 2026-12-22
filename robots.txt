@@ -1,0 +1,5 @@
+# 사이트 주소를 바꾸면 아래 줄도 바꾸세요
+User-agent: *
+Allow: /
+
+Sitemap: https://saenghwal-gyesangi-a20.pages.dev/sitemap.xml

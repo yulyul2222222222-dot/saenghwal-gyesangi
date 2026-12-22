@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 사이트 주소: saenghwal-gyesangi-a20.pages.dev (주소를 바꾸면 여기도 바꾸세요) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://saenghwal-gyesangi-a20.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://saenghwal-gyesangi-a20.pages.dev/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://saenghwal-gyesangi-a20.pages.dev/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생활 계산기 - 대출 이자, 퍼센트, 날짜, 단위 변환</title>
+<meta name="description" content="대출 이자 계산기(원리금 균등·원금 균등·만기 일시), 퍼센트 계산기, 날짜·D-day 계산기, 평수·길이·무게 단위 변환을 한곳에서 무료로.">
+<meta name="keywords" content="대출 이자 계산기, 원리금 균등 계산기, 퍼센트 계산기, 할인율 계산, 날짜 계산기, 디데이 계산, 평수 계산기, 단위 변환">
+<!-- 사이트 주소: saenghwal-gyesangi-a20.pages.dev (주소를 바꾸면 이 파일, about.html, privacy.html, sitemap.xml, robots.txt 모두 바꾸세요) -->
+<link rel="canonical" href="https://saenghwal-gyesangi-a20.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:title" content="생활 계산기 - 대출 이자, 퍼센트, 날짜, 단위 변환">
+<meta property="og:description" content="필요한 생활 계산을 한곳에서 무료로. 대출 이자, 퍼센트, 날짜, 단위 변환.">
+<meta property="og:url" content="https://saenghwal-gyesangi-a20.pages.dev/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<!-- ▼ 구글 서치 콘솔 'HTML 태그' 인증을 고르면 받은 태그를 이 줄 아래에 붙여넣으세요 -->
+<!-- ▲ -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"생활 계산기","url":"https://saenghwal-gyesangi-a20.pages.dev/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; margin: 0; background: #f4f6fb; color: #222; }
+  header { background: #2f5bea; color: #fff; padding: 24px; text-align: center; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 16px; }
+  nav button { border: 0; background: #fff; padding: 10px 16px; border-radius: 20px; cursor: pointer; font-size: 15px; }
+  nav button.on { background: #2f5bea; color: #fff; }
+  .card { max-width: 520px; margin: 0 auto 40px; background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.06); display: none; }
+  .card.on { display: block; }
+  label { display: block; margin: 12px 0 4px; font-size: 14px; color: #555; }
+  input, select { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccd; border-radius: 8px; }
+  .out { margin-top: 20px; background: #eef2ff; padding: 16px; border-radius: 10px; font-size: 17px; line-height: 1.7; }
+  .ad { max-width: 520px; margin: 0 auto 20px; text-align: center; color: #aaa; font-size: 12px; border: 1px dashed #ccc; padding: 20px; }
+  footer { text-align: center; color: #999; font-size: 12px; padding: 20px; line-height: 1.8; }
+  footer a { color: #777; margin: 0 6px; }
+</style>
+</head>
+<body>
+<header><h1>생활 계산기</h1><p>필요한 계산을 한곳에서</p></header>
+<nav id="tabs">
+  <button data-t="loan" class="on">대출 이자</button>
+  <button data-t="pct">퍼센트</button>
+  <button data-t="date">날짜</button>
+  <button data-t="unit">단위 변환</button>
+</nav>
+<div class="ad">광고 자리 (방문자가 생기면 애드센스 코드를 여기에 넣어요)</div>
+
+<div class="card on" id="loan">
+  <h2>대출 이자 계산기</h2>
+  <label>대출 금액 (원)</label><input id="lAmt" type="number" value="10000000">
+  <label>연 이자율 (%)</label><input id="lRate" type="number" step="0.01" value="4.5">
+  <label>기간 (개월)</label><input id="lMon" type="number" value="36">
+  <label>상환 방식</label>
+  <select id="lType"><option value="eq">원리금 균등</option><option value="pr">원금 균등</option><option value="bul">만기 일시</option></select>
+  <div class="out" id="lOut"></div>
+</div>
+
+<div class="card" id="pct">
+  <h2>퍼센트 계산기</h2>
+  <label>A 값</label><input id="pA" type="number" value="50000">
+  <label>B 값 (% 또는 비교값)</label><input id="pB" type="number" value="20">
+  <div class="out" id="pOut"></div>
+</div>
+
+<div class="card" id="date">
+  <h2>날짜 계산기</h2>
+  <label>시작 날짜</label><input id="dA" type="date">
+  <label>끝 날짜</label><input id="dB" type="date">
+  <label>시작 날짜에서 더할 일수</label><input id="dN" type="number" value="100">
+  <div class="out" id="dOut"></div>
+</div>
+
+<div class="card" id="unit">
+  <h2>단위 변환</h2>
+  <label>종류</label>
+  <select id="uKind"><option value="len">길이</option><option value="wt">무게</option><option value="area">넓이</option><option value="temp">온도</option></select>
+  <label>값</label><input id="uVal" type="number" value="1">
+  <label>단위</label><select id="uFrom"></select>
+  <div class="out" id="uOut"></div>
+</div>
+
+<footer>
+  계산 결과는 참고용이에요. 실제 대출 조건은 금융기관에 확인하세요.<br>
+  <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a><br>
+  © 2026 생활 계산기
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const won = n => Math.round(n).toLocaleString() + '원';
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button, .card').forEach(e => e.classList.remove('on'));
+  b.classList.add('on'); $(b.dataset.t).classList.add('on');
+});
+
+function loan() {
+  const P = +$('lAmt').value, r = +$('lRate').value / 100 / 12, n = +$('lMon').value, t = $('lType').value;
+  if (!P || !n) return;
+  let first, total;
+  if (t === 'eq') {
+    const m = r ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n;
+    first = m; total = m * n;
+    $('lOut').innerHTML = `매달 내는 돈: <b>${won(m)}</b><br>총 이자: ${won(total - P)}<br>총 상환액: ${won(total)}`;
+  } else if (t === 'pr') {
+    total = 0;
+    for (let i = 0; i < n; i++) total += P / n + (P - P / n * i) * r;
+    first = P / n + P * r;
+    $('lOut').innerHTML = `첫 달: <b>${won(first)}</b> → 마지막 달: ${won(P / n + P / n * r)}<br>총 이자: ${won(total - P)}<br>총 상환액: ${won(total)}`;
+  } else {
+    $('lOut').innerHTML = `매달 이자: <b>${won(P * r)}</b><br>총 이자: ${won(P * r * n)}<br>만기에 원금 ${won(P)} 상환`;
+  }
+}
+function pct() {
+  const a = +$('pA').value, b = +$('pB').value;
+  $('pOut').innerHTML =
+    `${a.toLocaleString()}의 ${b}% = <b>${(a * b / 100).toLocaleString()}</b><br>` +
+    `${a.toLocaleString()}에서 ${b}% 할인 = <b>${(a * (1 - b / 100)).toLocaleString()}</b><br>` +
+    `${a.toLocaleString()} → ${b.toLocaleString()} 변화율 = <b>${a ? ((b - a) / a * 100).toFixed(2) : 0}%</b><br>` +
+    `${b.toLocaleString()}은 ${a.toLocaleString()}의 <b>${a ? (b / a * 100).toFixed(2) : 0}%</b>`;
+}
+function dt() {
+  const a = new Date($('dA').value), b = new Date($('dB').value), n = +$('dN').value;
+  const diff = Math.round((b - a) / 86400000);
+  const plus = new Date(a.getTime() + n * 86400000);
+  $('dOut').innerHTML = `두 날짜 사이: <b>${diff}일</b> (시작일 포함 ${diff + 1}일)<br>` +
+    `시작일 + ${n}일 = <b>${plus.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' })}</b>`;
+}
+const UNITS = {
+  len: { mm: .001, cm: .01, m: 1, km: 1000, '인치': .0254, '피트': .3048, '야드': .9144, '마일': 1609.344 },
+  wt: { g: .001, kg: 1, t: 1000, '파운드': .45359237, '온스': .028349523, '근(600g)': .6 },
+  area: { 'm²': 1, '평': 3.305785, 'km²': 1e6, '에이커': 4046.8564, '헥타르': 10000, 'ft²': .09290304 },
+};
+function fillUnits() {
+  const k = $('uKind').value;
+  const list = k === 'temp' ? ['°C', '°F', 'K'] : Object.keys(UNITS[k]);
+  $('uFrom').innerHTML = list.map(u => `<option>${u}</option>`).join('');
+  unit();
+}
+function unit() {
+  const k = $('uKind').value, v = +$('uVal').value, f = $('uFrom').value;
+  let rows;
+  if (k === 'temp') {
+    const c = f === '°C' ? v : f === '°F' ? (v - 32) * 5 / 9 : v - 273.15;
+    rows = [['°C', c], ['°F', c * 9 / 5 + 32], ['K', c + 273.15]];
+  } else {
+    const base = v * UNITS[k][f];
+    rows = Object.entries(UNITS[k]).map(([u, m]) => [u, base / m]);
+  }
+  $('uOut').innerHTML = rows.map(([u, x]) => `${+x.toPrecision(8)} ${u}`).join('<br>');
+}
+['lAmt', 'lRate', 'lMon', 'lType'].forEach(i => $(i).oninput = loan);
+['pA', 'pB'].forEach(i => $(i).oninput = pct);
+['dA', 'dB', 'dN'].forEach(i => $(i).oninput = dt);
+$('uKind').onchange = fillUnits; $('uVal').oninput = unit; $('uFrom').onchange = unit;
+const today = new Date().toISOString().slice(0, 10);
+$('dA').value = today; $('dB').value = new Date().getFullYear() + '-12-31';
+loan(); pct(); dt(); fillUnits();
+</script>
+</body>
+</html>
